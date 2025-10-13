@@ -1,4 +1,4 @@
-package com.pstgln.str_producer;
+package com.pstgln.strproducer;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
