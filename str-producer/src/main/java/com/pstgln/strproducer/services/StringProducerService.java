@@ -6,6 +6,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 @Log4j2
@@ -16,19 +17,8 @@ public class StringProducerService {
     private final KafkaTemplate<String, String> kafkaTemplate;
 
     public void sendMessage(String message) {
-        CompletableFuture<SendResult<String, String>> future = kafkaTemplate.send("str-topic", message);
-
-        future.whenComplete((response, exception) -> {
-            if(response != null) {
-                log.info("Message was sent with success: {}", message);
-                log.info(
-                        "Partition {}, Offset {}",
-                        response.getRecordMetadata().partition(),
-                        response.getRecordMetadata().offset());
-            } else {
-                log.error("Error sending message");
-            }
-        });
+        log.info("Message sent {}", message);
+        kafkaTemplate.send("str-topic", UUID.randomUUID().toString(), message);
     }
 
 }

@@ -18,7 +18,7 @@ public class StringProducerResource {
 
     @PostMapping
     public ResponseEntity<Object> sendMessage(@RequestBody String mensagem) {
-        producerService.sendMessage(mensagem + " teste asdf");
+        producerService.sendMessage(mensagem);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
