@@ -2,8 +2,10 @@ package com.pstgln.paymentservice.model;
 
 import lombok.Getter;
 
+import java.io.Serializable;
+
 @Getter
-public class Payment {
+public class Payment implements Serializable {
 
     private Long id;
     private Long userId;
