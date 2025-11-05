@@ -31,6 +31,29 @@ services:
     environment:
       KAFKA_BROKERCONNECT: kafka-kraft:29092
 
+  payment:
+    image: gpostiglioni/payment-service:1.0.1
+    networks:
+      - broker-kafka
+    depends_on:
+      - kafka-kraft
+    ports:
+      - "8000:8000"
+    environment:
+      KAFKA_HOST: kafka-kraft:29092
+
+  consumer:
+    image: gpostiglioni/json-consumer:1.0.1
+    networks:
+      - broker-kafka
+    depends_on:
+      - kafka-kraft
+      - payment
+    ports:
+      - "8100:8100"
+    environment:
+      KAFKA_HOST: kafka-kraft:29092
+
 networks:
   broker-kafka:
     driver: bridge
